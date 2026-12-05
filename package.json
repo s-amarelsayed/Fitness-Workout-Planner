@@ -1,0 +1,26 @@
+{
+  "name": "fittrack_phase3",
+  "version": "1.0.0",
+  "description": "**Not a ready-to-submit course deliverable.** The SW302 instructions prohibit automatic code generation and copying AI output into submissions. Use these examples to study the migration, implement and verify your own version, and keep genuine individual contributions. The original 22 Phase 2 files are preserved in `frontend/`, at their original relative paths. React source and setup files are added alongside them; there is no duplicate images or CSS folder.",
+  "main": "vite.config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "tailwindcss": "^4.1.11",
+    "vite": "^6.3.5"
+  }
+}
