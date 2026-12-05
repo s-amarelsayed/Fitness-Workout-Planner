@@ -1,86 +1,159 @@
-# Fitness Workout Planner (FitTrack)
+# FitTrack – Fitness & Workout Planner
 
-**SW302 - User Interface Development | Phase 2: UI/UX Design & Static Prototype**
+**Course:** SW 302 – User Interface Development  
+**Phase:** 3 – Core React Components  
+**Semester:** Fall 2026  
+**Git branch:** `Phase-3`
 
-## Project Description
+## Project Overview
 
-FitTrack is a fitness and workout planning website designed to help users organize their training and follow their progress in one place. Users can browse a library of exercises, read instructions and safety tips, view a weekly workout routine, and check workout statistics and history.
+FitTrack is a frontend fitness application that helps users explore exercises, organize weekly workout routines and view their fitness progress. Phase 3 builds on the HTML and Tailwind CSS prototype from Phase 2 by introducing React components, client-side routing and basic user interactions while retaining the original design and exercise images.
 
-For Phase 2, the project is a **static frontend prototype**. Its pages demonstrate the intended design and navigation using sample data. Login, registration, and workout editing do not connect to a database or backend at this stage.
+## Team and Task Distribution
 
-## Team Members
+The following table describes the planned responsibilities. Individual contributions should be verified against the Git commit history.
 
-| Team Member | Assigned Part |
-| --- | --- |
-| Ammar Yasser | Person 1 |
-| Mohamed Eslam | Person 2 |
-| Yousry Khaled | Person 3 |
+| Team member | Assigned pages | Components and additional responsibilities |
+| --- | --- | --- |
+| Ammar Yasser (Person 1) | Dashboard, Login, Register | `StatCard.jsx`, `Input.jsx`, React setup, routing and package configuration |
+| Mohamed Eslam (Person 2) | Landing, Routine Builder, Profile | `Navbar.jsx`, `Button.jsx`, mobile navigation and theme switching |
+| Yousry Khaled (Person 3) | Exercise Library, Exercise Details, Workout History | `ExerciseCard.jsx`, `exercises.js`, shared React styling and documentation |
 
-## Website Pages
+All members are responsible for reviewing their own pages, coordinating shared components and testing the integrated application.
 
-The website includes **9 main pages**:
+## Technologies
 
-1. **Landing Page** (`landing.html`) - Introduces FitTrack and its main features.
-2. **Dashboard** (`dashboard.html`) - Displays workout statistics and activity charts.
-3. **Login** (`login.html`) - Provides the login screen design.
-4. **Register** (`register.html`) - Provides the account registration screen design.
-5. **Routine Builder** (`routine_builder.html`) - Displays a weekly training plan and an add-exercise form.
-6. **Profile** (`profile.html`) - Shows personal information, fitness goals, and progress.
-7. **Exercise Library** (`exercise_library.html`) - Displays six exercises with images.
-8. **Exercise Details** (`exercise_details.html`) - Shows instructions, equipment, difficulty, and safety tips.
-9. **Workout History** (`workout_history.html`) - Shows previous workouts and summary statistics.
+- React and JSX
+- React Router DOM
+- HTML5, CSS and locally installed Tailwind CSS (no CDN)
+- JavaScript, React hooks and props
+- Vite and npm
+- Git and GitHub
 
-## Technologies Used
+## Pages and Features
 
-- **HTML5** for page structure.
-- **Tailwind CSS** installed locally for styling and responsive utilities (no CDN).
-- **CSS3** for additional page styling and reusable components.
-- **Figma** for wireframes and mockups.
-- **Git and GitHub** for version control and team collaboration.
+| Page | Route | Features |
+| --- | --- | --- |
+| Landing | `/` | Introduction and navigation |
+| Login | `/login` | Controlled form and demo sign-in navigation |
+| Register | `/register` | Required fields, password confirmation and basic validation |
+| Dashboard | `/dashboard` | Reusable statistics cards, weekly bar chart and muscle-group donut chart with sample data |
+| Routine Builder | `/routine` | Select workout day, add and remove exercises, configure sets, reps and rest duration |
+| Profile | `/profile` | Edit basic profile information |
+| Exercise Library | `/exercises` | Search and filter by muscle group, equipment and difficulty |
+| Exercise Details | `/exercises/:id` | Exercise image, instructions, safety tips, suggested sets and reps, link to Routine Builder |
+| Workout History | `/history` | Sample workout history and summary statistics |
 
-## How to Run the Project Locally
+Shared features include light/dark mode, theme preference storage, responsive layouts and mobile navigation.
 
-1. Download or clone the repository.
-2. Open the project folder in VS Code.
-3. Open `landing.html` in a browser to start navigating the static pages.
-4. Keep the HTML files, generated `output_1.css`, `output_2.css`, `output_3.css`, any additional CSS files, and the `images` folder in their correct relative locations.
+## Phase 3 Changes
 
-To rebuild Tailwind CSS after editing the source CSS, install Node.js and npm. First, run `npm install` in the folder containing `package.json` and `package-lock.json`. Then open the folder containing the `input_*.css` files and run:
+- Migrated all nine page views from static HTML to React JSX.
+- Introduced reusable `Navbar`, `Button`, `Input`, `StatCard` and `ExerciseCard` components.
+- Added client-side navigation using React Router.
+- Added basic state management for forms, filters, routines, profile editing and theme switching.
+- Kept the original Phase 2 HTML pages, exercise images and Tailwind styles alongside the React implementation.
 
-```bash
-npx @tailwindcss/cli -i ./input_1.css -o ./output_1.css
-npx @tailwindcss/cli -i ./input_2.css -o ./output_2.css
-npx @tailwindcss/cli -i ./input_3.css -o ./output_3.css
+## Project Structure
+
+Current local layout, with frontend files in the project root:
+
+```text
+FitTrack_Phase3/
+├── src/
+│   ├── components/
+│   │   ├── Button.jsx
+│   │   ├── ExerciseCard.jsx
+│   │   ├── Input.jsx
+│   │   ├── Navbar.jsx
+│   │   └── StatCard.jsx
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── ExerciseDetails.jsx
+│   │   ├── ExerciseLibrary.jsx
+│   │   ├── Landing.jsx
+│   │   ├── Login.jsx
+│   │   ├── Profile.jsx
+│   │   ├── Register.jsx
+│   │   ├── RoutineBuilder.jsx
+│   │   └── WorkoutHistory.jsx
+│   ├── data/
+│   │   └── exercises.js
+│   ├── App.jsx
+│   └── main.jsx
+├── images/
+├── index.html
+├── package.json
+├── vite.config.js
+├── input_1.css, input_2.css, input_3.css
+├── output_1.css, output_2.css, output_3.css
+├── light_1.css, light_2.css, light_3.css
+├── phase2_extra.css
+├── react.css
+├── original Phase 2 HTML pages
+└── README.md
 ```
 
-The repository includes `package.json` and `package-lock.json` for installing Tailwind CSS locally. The `node_modules` folder is not included in version control.
+For the course repository, the prescribed organization is `frontend/`, `backend/`, `docs/`, `tests/` and `deployment/`, with this README at the repository root. If frontend files are placed inside `frontend/`, run the commands below from that folder instead.
 
-> **Note:** This Phase 2 version uses static sample content. It does not require a backend or database.
+## Getting Started
 
-## Figma Design
+### Prerequisites
 
-**Figma Link:** [FitTrack - Full Phase 2 (9 Screens) - Interactive Prototype](https://www.figma.com/proto/rv13kAhgW0cm85NQoMGybZ/FitTrack-%7C-Full-Phase-2-%E2%80%94-9-Screens---Prototype?node-id=2-217&p=f&t=ckzffuThTdlLDPcU-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2&show-proto-sidebar=1)
+Install a supported Node.js LTS release with npm. Open the folder containing `package.json` in VS Code.
 
-The design includes wireframes and mockups for desktop and mobile screens.
+### Install and run
 
-## Team Work Distribution
+```bash
+npm install
+npm run dev
+```
 
-| Team Member | Pages | Main Responsibilities |
-| --- | --- | --- |
-| **Ammar Yasser** | Dashboard, Login, Register | Workout statistics and charts; authentication page designs. |
-| **Mohamed Eslam** | Landing Page, Routine Builder, Profile | Homepage, weekly workout planning form, and user profile layout. |
-| **Yousry Khaled** | Exercise Library, Exercise Details, Workout History | Exercise cards and images, exercise instructions, and workout history. |
+Open the local URL printed by Vite (usually `http://localhost:5173`). Keep the terminal open while using the development server. Use `Ctrl+C` to stop it.
 
-Each member contributed to three pages and their corresponding desktop and mobile UI/UX designs. The team also worked together on page navigation, visual consistency, responsive layout, and testing.
+If PowerShell blocks `npm.ps1`, use `npm.cmd install` and `npm.cmd run dev`, or use Command Prompt.
 
-## Project Status
+The original compiled CSS files are included. To regenerate them, use the following if the `css` script is configured in `package.json`:
 
-**Phase 2 - UI/UX Design & Static Prototype**
+```bash
+npm run css
+```
 
-- Nine HTML pages prepared.
-- Desktop and mobile layouts designed.
-- Wireframes and mockups prepared in Figma.
-- Pages linked for navigation.
-- Static charts, exercise details, and sample workout data included.
+### Production build
 
-The next development phase will focus on reusable React components and interactive navigation.
+```bash
+npm run build
+npm run preview
+```
+
+The build output is generated in `dist/`. Production hosting should support SPA routing fallback.
+
+## Documentation
+
+- [Phase 2 design and project documents](docs/) – keep the original wireframes, mockups and design documentation here.
+- [Manual testing checklist](tests/manual-checklist.md) – available in the integrated project archive; include it when organizing the repository.
+- [Backend notes](backend/README.md) and [deployment notes](deployment/README.md) – include these folders when preparing the required repository layout.
+
+## Testing Checklist
+
+- [ ] Install dependencies and start Vite without errors.
+- [ ] Check navigation between the nine pages and exercise detail links.
+- [ ] Test login form, registration validation and mismatched passwords.
+- [ ] Check both dashboard charts.
+- [ ] Test exercise search, filters and empty results.
+- [ ] Test adding and removing routine exercises and editing profile information.
+- [ ] Check theme switching and theme preference after refreshing.
+- [ ] Test mobile navigation, responsive layouts and keyboard accessibility.
+- [ ] Run the production build successfully.
+
+Mark these checks only after testing the actual merged version. This README does not certify that the current local or GitHub version has passed them.
+
+## Current Scope and Limitations
+
+Phase 3 focuses on React components, navigation, basic state and responsiveness. Authentication is a frontend demonstration, not secure account authentication. The dashboard and workout history use sample data. Routine and profile changes are held in React state and reset on refresh; theme preference is stored in localStorage.
+
+API integration, persistent workout data, complete CRUD, live workout tracking, rest timer and history export remain future work. No backend service is needed to run this Phase 3 frontend.
+
+## Git Workflow
+
+The team uses a single GitHub repository. Phase 2 remains on `Phase-2`, while Phase 3 work is integrated on `Phase-3`. Each member should commit their own changes with descriptive messages. Do not commit `node_modules/` or generated `dist/` files. Coordinate edits to shared files before merging or pushing changes.
